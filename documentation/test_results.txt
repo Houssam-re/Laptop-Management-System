@@ -1,0 +1,33 @@
+Database test run - 28/28 checks passed
+
+PASS  schema.sql executes
+PASS  sample_data.sql executes
+PASS  indexes.sql executes
+PASS  queries.sql executes
+PASS  8 base tables exist  [customers, inventory, payments, products, purchases, sales, shipments, suppliers]
+PASS  3 views exist  [v_low_stock, v_sales_profit, v_warranty_status]
+PASS  foreign keys defined  [8 foreign keys]
+PASS  CHECK constraints defined  [15 check constraints]
+PASS  row counts  [customers=800, inventory=150, payments=21605, products=150, purchases=505, sales=21100, shipments=21100, suppliers=12]
+PASS  inventory = purchases - sales for every product
+PASS  every sale has a payment
+PASS  every sale has a shipment
+PASS  every purchase has a payment
+PASS  no sale below purchase cost
+PASS  low-stock view returns products  [14 products]
+PASS  warranty view classifies products  [{'Expired': 31, 'Expiring Soon': 9, 'Active': 110}]
+PASS  profit view computes revenue and profit  [revenue=32416262.83 profit=3306862.43]
+PASS  foreign key rejects unknown product  [error 1452]
+PASS  CHECK rejects non-positive quantity  [error 3819]
+PASS  CHECK rejects negative price  [error 3819]
+PASS  CHECK rejects warranty end before start  [error 3819]
+PASS  UNIQUE rejects duplicate product configuration  [error 1062]
+PASS  ENUM rejects unknown condition  [error 1265]
+PASS  CHECK rejects payment linked to a sale and a purchase  [error 3819]
+PASS  CHECK rejects payment linked to neither  [error 3819]
+PASS  UNIQUE rejects duplicate tracking number  [error 1062]
+PASS  FK RESTRICT rejects deleting a customer with sales  [error 1451]
+PASS  FK RESTRICT rejects deleting a product used in sales  [error 1451]
+
+Row counts: customers=800, inventory=150, payments=21605, products=150, purchases=505, sales=21100, shipments=21100, suppliers=12
+Views: low_stock=14, warranty={'Expired': 31, 'Expiring Soon': 9, 'Active': 110}, revenue=32416262.83, gross_profit=3306862.43
