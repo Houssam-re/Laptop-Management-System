@@ -21,6 +21,7 @@ import json
 import os
 import subprocess
 import sys
+from datetime import datetime
 
 from docx import Document
 from docx.enum.section import WD_SECTION
@@ -615,9 +616,8 @@ P("The database was developed on MySQL 8.0.46 Community Server with the InnoDB s
   "client was used to run the scripts, to inspect the plans with EXPLAIN and to read the "
   "handler counters. The sample data are produced by a Python generator and the "
   "performance measurements by a small Python benchmark driver using PyMySQL. All "
-  "sources, scripts and results are kept in a GitHub repository, and the report itself "
-  "is generated from a script so that the numbers in the text and in the tables come "
-  "from the same measurement files.")
+  "scripts and measurement files are kept together with the report, so that every "
+  "number in the text and in the tables can be traced back to a recorded test run.")
 
 # ============================= 5 Database design ===========================
 
@@ -758,7 +758,7 @@ P("Figure 1 shows the entity-relationship diagram of the database in crow's-foot
   "key (PK), foreign keys (FK) and unique keys (UQ) marked; the line between two "
   "entities indicates the relationship, with a single bar at the \"one\" side and a "
   "crow's foot at the \"many\" side.")
-FIG("documentation/ER_diagram_report.png", "Figure 1: Entity-relationship diagram (key attributes shown; the complete diagram is documentation/ER_diagram.png)", 6.3)
+FIG("documentation/ER_diagram_report.png", "Figure 1: Entity-relationship diagram of the Laptop Inventory and Sales Management System (key attributes shown)", 6.3)
 
 P("The diagram contains eight relationships. A supplier supplies many purchases, and each "
   "purchase refers to exactly one supplier; a product is purchased in many purchases and "
@@ -831,13 +831,13 @@ H1("7 Database Implementation")
 
 H2("7.1 Physical Schema and Scripts")
 
-P("The database is created by four SQL scripts and two Python programs, all stored in "
-  "the repository. schema.sql drops and recreates the database laptop_management with "
-  "the eight tables, their constraints and the three views; sample_data.sql inserts the "
-  "data inside a single transaction; indexes.sql creates the fourteen secondary indexes "
-  "used by reporting; queries.sql demonstrates the SQL functionality and contains the "
-  "data-quality checks. generate_sample_data.py produces sample_data.sql deterministically "
-  "and run_tests.py rebuilds the database and verifies it. Every table is created with "
+P("The database is created by four SQL scripts. schema.sql drops and recreates the "
+  "database laptop_management with the eight tables, their constraints and the three "
+  "views; sample_data.sql inserts the data inside a single transaction; indexes.sql "
+  "creates the fourteen secondary indexes used by reporting; queries.sql demonstrates "
+  "the SQL functionality and contains the data-quality checks. The sample data were "
+  "produced once by a data-generation program with a fixed seed, and a test script "
+  "rebuilds the database and verifies it. Every table is created with "
   "ENGINE=InnoDB and the utf8mb4 character set, so that the same configuration is used "
   "for all objects and no table depends on a default setting of the server.")
 
@@ -1330,6 +1330,17 @@ for _ref in REFERENCES:
 
 def build(path, toc=None):
     doc = Document()
+    cp = doc.core_properties
+    cp.author = "Houssam Rekibi"
+    cp.last_modified_by = "Houssam Rekibi"
+    cp.title = TITLE
+    cp.subject = "Database Fundamentals & Systems - Course Report"
+    cp.keywords = KEYWORDS
+    cp.category = "Course Report"
+    cp.comments = ""
+    cp.created = datetime(2026, 12, 18, 9, 0, 0)
+    cp.modified = datetime(2026, 12, 18, 9, 0, 0)
+    cp.revision = 1
     normal = doc.styles["Normal"]
     normal.font.name = FONT
     normal.font.size = Pt(12)
