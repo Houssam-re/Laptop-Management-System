@@ -1,0 +1,21 @@
+query_id,title,config,median_ms,mean_ms,min_ms,max_ms,handler_read_key,handler_read_next,handler_read_rnd_next,handler_read_first,explain_type,explain_key,explain_rows,explain_filtered,explain_extra,explain_tables
+B1,Product lookup by brand and price range,without_indexes,0.708,0.751,0.637,1.03,1,32,0,0,ref,uq_products_config,32,33.33,Using where; Using filesort,products:ref:uq_products_config:32
+B2,One month of sales aggregated,without_indexes,12.841,13.219,11.871,20.188,1,0,21101,1,ALL,,20741,11.11,Using where,sales:ALL:None:20741
+B3,Ten most recent sales (ORDER BY ... LIMIT),without_indexes,9.706,10.139,8.656,15.274,1,0,21101,1,ALL,,20741,100.0,Using filesort,sales:ALL:None:20741
+B4,Shipment count by delivery status,without_indexes,7.999,8.153,5.434,13.548,1,0,21101,1,ALL,,20286,25.0,Using where,shipments:ALL:None:20286
+B5,Paid payments in a two-month window,without_indexes,23.552,25.03,17.187,39.849,1,0,21606,1,ALL,,21509,2.78,Using where,payments:ALL:None:21509
+B6,JOIN: revenue by brand for 2026 (sales x products),without_indexes,43.236,43.451,37.174,55.248,23328,0,21108,1,ALL,,20741,33.33,Using where; Using temporary,s:ALL:None:20741; p:eq_ref:PRIMARY:1
+B7,Customer prefix search,without_indexes,0.911,0.942,0.801,1.185,1,0,801,1,ALL,,800,11.11,Using where,customers:ALL:None:800
+BX1,JOIN: revenue by customer city (sales x customers x products),without_indexes,102.356,104.838,91.928,125.957,63109,0,21114,1,ALL,,20741,33.33,Using where; Using temporary,s:ALL:None:20741; p:eq_ref:PRIMARY:1; c:eq_ref:PRIMARY:1
+B1,Product lookup by brand and price range,with_indexes,0.868,0.879,0.629,1.152,1,32,0,0,ref,uq_products_config,32,32.67,Using where; Using filesort,products:ref:uq_products_config:32
+B2,One month of sales aggregated,with_indexes,1.811,1.952,1.496,3.053,1,1066,0,0,range,idx_sales_covering,1066,100.0,Using where; Using index,sales:range:idx_sales_covering:1066
+B3,Ten most recent sales (ORDER BY ... LIMIT),with_indexes,0.545,0.574,0.493,0.795,1,0,0,0,index,idx_sales_covering,10,100.0,Backward index scan; Using index,sales:index:idx_sales_covering:10
+B4,Shipment count by delivery status,with_indexes,0.997,1.017,0.774,1.488,1,1054,0,0,ref,idx_shipments_status,1054,100.0,Using where; Using index,shipments:ref:idx_shipments_status:1054
+B5,Paid payments in a two-month window,with_indexes,6.022,6.027,5.239,7.004,1,2522,0,0,range,idx_payments_date,2522,50.0,Using index condition; Using where,payments:range:idx_payments_date:2522
+B6,JOIN: revenue by brand for 2026 (sales x products),with_indexes,34.663,35.197,29.617,41.867,21882,11706,7,0,range,idx_sales_covering,10370,100.0,Using where; Using index; Using temporary,s:range:idx_sales_covering:10370; p:eq_ref:PRIMARY:1
+B7,Customer prefix search,with_indexes,0.661,0.657,0.483,0.874,1,27,0,0,range,idx_customers_name,27,100.0,Using where; Using index,customers:range:idx_customers_name:27
+BX1,JOIN: revenue by customer city (sales x customers x products),with_indexes,110.901,116.261,89.201,171.004,63109,0,21114,1,ALL,,20741,50.0,Using where; Using temporary,s:ALL:None:20741; p:eq_ref:PRIMARY:1; c:eq_ref:PRIMARY:1
+B8a,Sales count for June 2026 - non-sargable DATE_FORMAT predicate,with_indexes,7.715,7.788,7.073,8.55,1,21100,0,1,index,idx_sales_date,20741,100.0,Using where; Using index,sales:index:idx_sales_date:20741
+B8b,Sales count for June 2026 - equivalent sargable range predicate,with_indexes,0.701,0.718,0.59,0.909,1,1066,0,0,range,idx_sales_date,1066,100.0,Using where; Using index,sales:range:idx_sales_date:1066
+B9a,Revenue per customer - correlated scalar subquery,with_indexes,41.158,41.08,36.522,50.15,801,21900,0,1,index,idx_customers_city,800,100.0,Using index,c:index:idx_customers_city:800; s:ref:idx_sales_customer:25
+B9b,Revenue per customer - LEFT JOIN + GROUP BY rewrite,with_indexes,39.283,40.51,36.584,51.252,801,21900,0,1,index,PRIMARY,800,100.0,Using index,c:index:PRIMARY:800; s:ref:idx_sales_customer:25

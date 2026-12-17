@@ -1,0 +1,561 @@
+{
+  "environment": {
+    "mysql_version": "8.0.46",
+    "version_comment": "MySQL Community Server - GPL",
+    "port": 3307,
+    "innodb_buffer_pool_size_bytes": 134217728,
+    "innodb_page_size": 16384,
+    "optimizer_switch": "index_merge=on,index_merge_union=on,index_merge_sort_union=on,index_merge_intersection=on,engine_condition_pushdown=on,index_condition_pushdown=on,mrr=on,mrr_cost_based=on,block_nested_loop=on,batched_key_access=off,materialization=on,semijoin=on,loosescan=on,firstmatch=on,duplicateweedout=on,subquery_materialization_cost_based=on,use_index_extensions=on,condition_fanout_filter=on,derived_merge=on,use_invisible_indexes=off,skip_scan=on,hash_join=on,subquery_to_derived=off,prefer_ordering_index=on,hypergraph_optimizer=off,derived_condition_pushdown=on",
+    "iterations": 20,
+    "tables": [
+      {
+        "table": "customers",
+        "rows": 800,
+        "data_mb": 0.16,
+        "index_mb": 0.13
+      },
+      {
+        "table": "inventory",
+        "rows": 150,
+        "data_mb": 0.02,
+        "index_mb": 0.03
+      },
+      {
+        "table": "payments",
+        "rows": 22064,
+        "data_mb": 1.52,
+        "index_mb": 2.28
+      },
+      {
+        "table": "products",
+        "rows": 150,
+        "data_mb": 0.02,
+        "index_mb": 0.06
+      },
+      {
+        "table": "purchases",
+        "rows": 505,
+        "data_mb": 0.05,
+        "index_mb": 0.06
+      },
+      {
+        "table": "sales",
+        "rows": 20741,
+        "data_mb": 1.52,
+        "index_mb": 1.86
+      },
+      {
+        "table": "shipments",
+        "rows": 20832,
+        "data_mb": 1.52,
+        "index_mb": 2.06
+      },
+      {
+        "table": "suppliers",
+        "rows": 12,
+        "data_mb": 0.02,
+        "index_mb": 0.03
+      },
+      {
+        "table": "v_low_stock",
+        "rows": null,
+        "data_mb": 0.0,
+        "index_mb": 0.0
+      },
+      {
+        "table": "v_sales_profit",
+        "rows": null,
+        "data_mb": 0.0,
+        "index_mb": 0.0
+      },
+      {
+        "table": "v_warranty_status",
+        "rows": null,
+        "data_mb": 0.0,
+        "index_mb": 0.0
+      }
+    ]
+  },
+  "results": [
+    {
+      "query_id": "B1",
+      "title": "Product lookup by brand and price range",
+      "config": "without_indexes",
+      "median_ms": 0.708,
+      "mean_ms": 0.751,
+      "min_ms": 0.637,
+      "max_ms": 1.03,
+      "handler": {
+        "Handler_read_first": 0,
+        "Handler_read_key": 1,
+        "Handler_read_last": 0,
+        "Handler_read_next": 32,
+        "Handler_read_prev": 0,
+        "Handler_read_rnd": 0,
+        "Handler_read_rnd_next": 0
+      },
+      "explain_type": "ref",
+      "explain_key": "uq_products_config",
+      "explain_rows": 32,
+      "explain_filtered": 33.33,
+      "explain_extra": "Using where; Using filesort",
+      "explain_tables": "products:ref:uq_products_config:32"
+    },
+    {
+      "query_id": "B2",
+      "title": "One month of sales aggregated",
+      "config": "without_indexes",
+      "median_ms": 12.841,
+      "mean_ms": 13.219,
+      "min_ms": 11.871,
+      "max_ms": 20.188,
+      "handler": {
+        "Handler_read_first": 1,
+        "Handler_read_key": 1,
+        "Handler_read_last": 0,
+        "Handler_read_next": 0,
+        "Handler_read_prev": 0,
+        "Handler_read_rnd": 0,
+        "Handler_read_rnd_next": 21101
+      },
+      "explain_type": "ALL",
+      "explain_key": null,
+      "explain_rows": 20741,
+      "explain_filtered": 11.11,
+      "explain_extra": "Using where",
+      "explain_tables": "sales:ALL:None:20741"
+    },
+    {
+      "query_id": "B3",
+      "title": "Ten most recent sales (ORDER BY ... LIMIT)",
+      "config": "without_indexes",
+      "median_ms": 9.706,
+      "mean_ms": 10.139,
+      "min_ms": 8.656,
+      "max_ms": 15.274,
+      "handler": {
+        "Handler_read_first": 1,
+        "Handler_read_key": 1,
+        "Handler_read_last": 0,
+        "Handler_read_next": 0,
+        "Handler_read_prev": 0,
+        "Handler_read_rnd": 0,
+        "Handler_read_rnd_next": 21101
+      },
+      "explain_type": "ALL",
+      "explain_key": null,
+      "explain_rows": 20741,
+      "explain_filtered": 100.0,
+      "explain_extra": "Using filesort",
+      "explain_tables": "sales:ALL:None:20741"
+    },
+    {
+      "query_id": "B4",
+      "title": "Shipment count by delivery status",
+      "config": "without_indexes",
+      "median_ms": 7.999,
+      "mean_ms": 8.153,
+      "min_ms": 5.434,
+      "max_ms": 13.548,
+      "handler": {
+        "Handler_read_first": 1,
+        "Handler_read_key": 1,
+        "Handler_read_last": 0,
+        "Handler_read_next": 0,
+        "Handler_read_prev": 0,
+        "Handler_read_rnd": 0,
+        "Handler_read_rnd_next": 21101
+      },
+      "explain_type": "ALL",
+      "explain_key": null,
+      "explain_rows": 20286,
+      "explain_filtered": 25.0,
+      "explain_extra": "Using where",
+      "explain_tables": "shipments:ALL:None:20286"
+    },
+    {
+      "query_id": "B5",
+      "title": "Paid payments in a two-month window",
+      "config": "without_indexes",
+      "median_ms": 23.552,
+      "mean_ms": 25.03,
+      "min_ms": 17.187,
+      "max_ms": 39.849,
+      "handler": {
+        "Handler_read_first": 1,
+        "Handler_read_key": 1,
+        "Handler_read_last": 0,
+        "Handler_read_next": 0,
+        "Handler_read_prev": 0,
+        "Handler_read_rnd": 0,
+        "Handler_read_rnd_next": 21606
+      },
+      "explain_type": "ALL",
+      "explain_key": null,
+      "explain_rows": 21509,
+      "explain_filtered": 2.78,
+      "explain_extra": "Using where",
+      "explain_tables": "payments:ALL:None:21509"
+    },
+    {
+      "query_id": "B6",
+      "title": "JOIN: revenue by brand for 2026 (sales x products)",
+      "config": "without_indexes",
+      "median_ms": 43.236,
+      "mean_ms": 43.451,
+      "min_ms": 37.174,
+      "max_ms": 55.248,
+      "handler": {
+        "Handler_read_first": 1,
+        "Handler_read_key": 23328,
+        "Handler_read_last": 0,
+        "Handler_read_next": 0,
+        "Handler_read_prev": 0,
+        "Handler_read_rnd": 0,
+        "Handler_read_rnd_next": 21108
+      },
+      "explain_type": "ALL",
+      "explain_key": null,
+      "explain_rows": 20741,
+      "explain_filtered": 33.33,
+      "explain_extra": "Using where; Using temporary",
+      "explain_tables": "s:ALL:None:20741; p:eq_ref:PRIMARY:1"
+    },
+    {
+      "query_id": "B7",
+      "title": "Customer prefix search",
+      "config": "without_indexes",
+      "median_ms": 0.911,
+      "mean_ms": 0.942,
+      "min_ms": 0.801,
+      "max_ms": 1.185,
+      "handler": {
+        "Handler_read_first": 1,
+        "Handler_read_key": 1,
+        "Handler_read_last": 0,
+        "Handler_read_next": 0,
+        "Handler_read_prev": 0,
+        "Handler_read_rnd": 0,
+        "Handler_read_rnd_next": 801
+      },
+      "explain_type": "ALL",
+      "explain_key": null,
+      "explain_rows": 800,
+      "explain_filtered": 11.11,
+      "explain_extra": "Using where",
+      "explain_tables": "customers:ALL:None:800"
+    },
+    {
+      "query_id": "BX1",
+      "title": "JOIN: revenue by customer city (sales x customers x products)",
+      "config": "without_indexes",
+      "median_ms": 102.356,
+      "mean_ms": 104.838,
+      "min_ms": 91.928,
+      "max_ms": 125.957,
+      "handler": {
+        "Handler_read_first": 1,
+        "Handler_read_key": 63109,
+        "Handler_read_last": 0,
+        "Handler_read_next": 0,
+        "Handler_read_prev": 0,
+        "Handler_read_rnd": 0,
+        "Handler_read_rnd_next": 21114
+      },
+      "explain_type": "ALL",
+      "explain_key": null,
+      "explain_rows": 20741,
+      "explain_filtered": 33.33,
+      "explain_extra": "Using where; Using temporary",
+      "explain_tables": "s:ALL:None:20741; p:eq_ref:PRIMARY:1; c:eq_ref:PRIMARY:1"
+    },
+    {
+      "query_id": "B1",
+      "title": "Product lookup by brand and price range",
+      "config": "with_indexes",
+      "median_ms": 0.868,
+      "mean_ms": 0.879,
+      "min_ms": 0.629,
+      "max_ms": 1.152,
+      "handler": {
+        "Handler_read_first": 0,
+        "Handler_read_key": 1,
+        "Handler_read_last": 0,
+        "Handler_read_next": 32,
+        "Handler_read_prev": 0,
+        "Handler_read_rnd": 0,
+        "Handler_read_rnd_next": 0
+      },
+      "explain_type": "ref",
+      "explain_key": "uq_products_config",
+      "explain_rows": 32,
+      "explain_filtered": 32.67,
+      "explain_extra": "Using where; Using filesort",
+      "explain_tables": "products:ref:uq_products_config:32"
+    },
+    {
+      "query_id": "B2",
+      "title": "One month of sales aggregated",
+      "config": "with_indexes",
+      "median_ms": 1.811,
+      "mean_ms": 1.952,
+      "min_ms": 1.496,
+      "max_ms": 3.053,
+      "handler": {
+        "Handler_read_first": 0,
+        "Handler_read_key": 1,
+        "Handler_read_last": 0,
+        "Handler_read_next": 1066,
+        "Handler_read_prev": 0,
+        "Handler_read_rnd": 0,
+        "Handler_read_rnd_next": 0
+      },
+      "explain_type": "range",
+      "explain_key": "idx_sales_covering",
+      "explain_rows": 1066,
+      "explain_filtered": 100.0,
+      "explain_extra": "Using where; Using index",
+      "explain_tables": "sales:range:idx_sales_covering:1066"
+    },
+    {
+      "query_id": "B3",
+      "title": "Ten most recent sales (ORDER BY ... LIMIT)",
+      "config": "with_indexes",
+      "median_ms": 0.545,
+      "mean_ms": 0.574,
+      "min_ms": 0.493,
+      "max_ms": 0.795,
+      "handler": {
+        "Handler_read_first": 0,
+        "Handler_read_key": 1,
+        "Handler_read_last": 1,
+        "Handler_read_next": 0,
+        "Handler_read_prev": 9,
+        "Handler_read_rnd": 0,
+        "Handler_read_rnd_next": 0
+      },
+      "explain_type": "index",
+      "explain_key": "idx_sales_covering",
+      "explain_rows": 10,
+      "explain_filtered": 100.0,
+      "explain_extra": "Backward index scan; Using index",
+      "explain_tables": "sales:index:idx_sales_covering:10"
+    },
+    {
+      "query_id": "B4",
+      "title": "Shipment count by delivery status",
+      "config": "with_indexes",
+      "median_ms": 0.997,
+      "mean_ms": 1.017,
+      "min_ms": 0.774,
+      "max_ms": 1.488,
+      "handler": {
+        "Handler_read_first": 0,
+        "Handler_read_key": 1,
+        "Handler_read_last": 0,
+        "Handler_read_next": 1054,
+        "Handler_read_prev": 0,
+        "Handler_read_rnd": 0,
+        "Handler_read_rnd_next": 0
+      },
+      "explain_type": "ref",
+      "explain_key": "idx_shipments_status",
+      "explain_rows": 1054,
+      "explain_filtered": 100.0,
+      "explain_extra": "Using where; Using index",
+      "explain_tables": "shipments:ref:idx_shipments_status:1054"
+    },
+    {
+      "query_id": "B5",
+      "title": "Paid payments in a two-month window",
+      "config": "with_indexes",
+      "median_ms": 6.022,
+      "mean_ms": 6.027,
+      "min_ms": 5.239,
+      "max_ms": 7.004,
+      "handler": {
+        "Handler_read_first": 0,
+        "Handler_read_key": 1,
+        "Handler_read_last": 0,
+        "Handler_read_next": 2522,
+        "Handler_read_prev": 0,
+        "Handler_read_rnd": 0,
+        "Handler_read_rnd_next": 0
+      },
+      "explain_type": "range",
+      "explain_key": "idx_payments_date",
+      "explain_rows": 2522,
+      "explain_filtered": 50.0,
+      "explain_extra": "Using index condition; Using where",
+      "explain_tables": "payments:range:idx_payments_date:2522"
+    },
+    {
+      "query_id": "B6",
+      "title": "JOIN: revenue by brand for 2026 (sales x products)",
+      "config": "with_indexes",
+      "median_ms": 34.663,
+      "mean_ms": 35.197,
+      "min_ms": 29.617,
+      "max_ms": 41.867,
+      "handler": {
+        "Handler_read_first": 0,
+        "Handler_read_key": 21882,
+        "Handler_read_last": 0,
+        "Handler_read_next": 11706,
+        "Handler_read_prev": 0,
+        "Handler_read_rnd": 0,
+        "Handler_read_rnd_next": 7
+      },
+      "explain_type": "range",
+      "explain_key": "idx_sales_covering",
+      "explain_rows": 10370,
+      "explain_filtered": 100.0,
+      "explain_extra": "Using where; Using index; Using temporary",
+      "explain_tables": "s:range:idx_sales_covering:10370; p:eq_ref:PRIMARY:1"
+    },
+    {
+      "query_id": "B7",
+      "title": "Customer prefix search",
+      "config": "with_indexes",
+      "median_ms": 0.661,
+      "mean_ms": 0.657,
+      "min_ms": 0.483,
+      "max_ms": 0.874,
+      "handler": {
+        "Handler_read_first": 0,
+        "Handler_read_key": 1,
+        "Handler_read_last": 0,
+        "Handler_read_next": 27,
+        "Handler_read_prev": 0,
+        "Handler_read_rnd": 0,
+        "Handler_read_rnd_next": 0
+      },
+      "explain_type": "range",
+      "explain_key": "idx_customers_name",
+      "explain_rows": 27,
+      "explain_filtered": 100.0,
+      "explain_extra": "Using where; Using index",
+      "explain_tables": "customers:range:idx_customers_name:27"
+    },
+    {
+      "query_id": "BX1",
+      "title": "JOIN: revenue by customer city (sales x customers x products)",
+      "config": "with_indexes",
+      "median_ms": 110.901,
+      "mean_ms": 116.261,
+      "min_ms": 89.201,
+      "max_ms": 171.004,
+      "handler": {
+        "Handler_read_first": 1,
+        "Handler_read_key": 63109,
+        "Handler_read_last": 0,
+        "Handler_read_next": 0,
+        "Handler_read_prev": 0,
+        "Handler_read_rnd": 0,
+        "Handler_read_rnd_next": 21114
+      },
+      "explain_type": "ALL",
+      "explain_key": null,
+      "explain_rows": 20741,
+      "explain_filtered": 50.0,
+      "explain_extra": "Using where; Using temporary",
+      "explain_tables": "s:ALL:None:20741; p:eq_ref:PRIMARY:1; c:eq_ref:PRIMARY:1"
+    },
+    {
+      "query_id": "B8a",
+      "title": "Sales count for June 2026 - non-sargable DATE_FORMAT predicate",
+      "config": "with_indexes",
+      "median_ms": 7.715,
+      "mean_ms": 7.788,
+      "min_ms": 7.073,
+      "max_ms": 8.55,
+      "handler": {
+        "Handler_read_first": 1,
+        "Handler_read_key": 1,
+        "Handler_read_last": 0,
+        "Handler_read_next": 21100,
+        "Handler_read_prev": 0,
+        "Handler_read_rnd": 0,
+        "Handler_read_rnd_next": 0
+      },
+      "explain_type": "index",
+      "explain_key": "idx_sales_date",
+      "explain_rows": 20741,
+      "explain_filtered": 100.0,
+      "explain_extra": "Using where; Using index",
+      "explain_tables": "sales:index:idx_sales_date:20741"
+    },
+    {
+      "query_id": "B8b",
+      "title": "Sales count for June 2026 - equivalent sargable range predicate",
+      "config": "with_indexes",
+      "median_ms": 0.701,
+      "mean_ms": 0.718,
+      "min_ms": 0.59,
+      "max_ms": 0.909,
+      "handler": {
+        "Handler_read_first": 0,
+        "Handler_read_key": 1,
+        "Handler_read_last": 0,
+        "Handler_read_next": 1066,
+        "Handler_read_prev": 0,
+        "Handler_read_rnd": 0,
+        "Handler_read_rnd_next": 0
+      },
+      "explain_type": "range",
+      "explain_key": "idx_sales_date",
+      "explain_rows": 1066,
+      "explain_filtered": 100.0,
+      "explain_extra": "Using where; Using index",
+      "explain_tables": "sales:range:idx_sales_date:1066"
+    },
+    {
+      "query_id": "B9a",
+      "title": "Revenue per customer - correlated scalar subquery",
+      "config": "with_indexes",
+      "median_ms": 41.158,
+      "mean_ms": 41.08,
+      "min_ms": 36.522,
+      "max_ms": 50.15,
+      "handler": {
+        "Handler_read_first": 1,
+        "Handler_read_key": 801,
+        "Handler_read_last": 0,
+        "Handler_read_next": 21900,
+        "Handler_read_prev": 0,
+        "Handler_read_rnd": 0,
+        "Handler_read_rnd_next": 0
+      },
+      "explain_type": "index",
+      "explain_key": "idx_customers_city",
+      "explain_rows": 800,
+      "explain_filtered": 100.0,
+      "explain_extra": "Using index",
+      "explain_tables": "c:index:idx_customers_city:800; s:ref:idx_sales_customer:25"
+    },
+    {
+      "query_id": "B9b",
+      "title": "Revenue per customer - LEFT JOIN + GROUP BY rewrite",
+      "config": "with_indexes",
+      "median_ms": 39.283,
+      "mean_ms": 40.51,
+      "min_ms": 36.584,
+      "max_ms": 51.252,
+      "handler": {
+        "Handler_read_first": 1,
+        "Handler_read_key": 801,
+        "Handler_read_last": 0,
+        "Handler_read_next": 21900,
+        "Handler_read_prev": 0,
+        "Handler_read_rnd": 0,
+        "Handler_read_rnd_next": 0
+      },
+      "explain_type": "index",
+      "explain_key": "PRIMARY",
+      "explain_rows": 800,
+      "explain_filtered": 100.0,
+      "explain_extra": "Using index",
+      "explain_tables": "c:index:PRIMARY:800; s:ref:idx_sales_customer:25"
+    }
+  ]
+}
