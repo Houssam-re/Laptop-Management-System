@@ -128,8 +128,11 @@ Laptop-Management-System/
 │   ├── indexes.sql                secondary indexes used by reporting
 │   └── generate_sample_data.py    generator that produced sample_data.sql
 ├── documentation/
-│   ├── ER_diagram.png             crow's-foot ER diagram
-│   ├── er_diagram.py              script that draws the diagram
+│   ├── ER_diagram.png             full crow's-foot ER diagram (all attributes)
+│   ├── ER_diagram_report.png      simplified ER diagram used in the report
+│   ├── er_diagram.py              script that draws the full diagram
+│   ├── er_diagram_report.py       script that draws the simplified diagram
+│   ├── test_results.txt           output of the last test run (28/28)
 │   ├── database_design.md         design decisions, normalization, constraints
 │   └── project_documentation.md   requirements, implementation notes, test log
 ├── performance/
@@ -141,7 +144,8 @@ Laptop-Management-System/
 ├── report/
 │   ├── course_report.docx         academic course report (editable)
 │   ├── course_report.pdf          PDF version
-│   └── build_report.py            script that builds the DOCX
+│   ├── build_report.py            script that builds the DOCX and the TOC
+│   └── toc_pages.json             heading -> page map measured from the PDF
 └── README.md
 ```
 
