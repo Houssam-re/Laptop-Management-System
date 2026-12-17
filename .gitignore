@@ -1,0 +1,24 @@
+# Operating system / editor files
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# Credentials and local configuration
+.env
+.env.*
+*.pem
+*.key
+
+# Temporary files (LibreOffice lock files, dumps)
+~$*.docx
+*.tmp
+*.log
