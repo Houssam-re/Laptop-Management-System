@@ -51,8 +51,9 @@ CREATE INDEX idx_sales_covering     ON sales (sale_date, product_id, quantity, s
 -- ---------------------------------------------------------------------------
 -- payments
 -- ---------------------------------------------------------------------------
-CREATE INDEX idx_payments_date   ON payments (payment_date);
-CREATE INDEX idx_payments_status ON payments (payment_status);
+CREATE INDEX idx_payments_date        ON payments (payment_date);
+-- composite index: reporting filters payment_status together with a date range
+CREATE INDEX idx_payments_status_date ON payments (payment_status, payment_date);
 
 -- ---------------------------------------------------------------------------
 -- shipments

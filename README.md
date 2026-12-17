@@ -49,8 +49,8 @@ The database `laptop_management` supports the daily operations of a laptop resel
    monthly summaries are produced with SQL aggregates and views.
 
 The sample dataset is realistic and internally consistent: 150 laptop products from
-Lenovo, ASUS, Acer, Dell, HP and MSI, 800 customers, 505 purchase lots,
-21,100 sales, 21,605 payments and 21,100 shipments (44,272 rows in total).
+Lenovo, ASUS, Acer, Dell, HP and MSI, 800 customers, 532 purchase lots,
+21,100 sales, 21,632 payments and 21,100 shipments (45,324 rows in total).
 
 ## Objectives
 
@@ -163,7 +163,7 @@ cd Laptop-Management-System
 # 2. create the schema (drops and recreates the database)
 mysql -u root -p < database/schema.sql
 
-# 3. load the sample data (44,272 rows, ~2 seconds)
+# 3. load the sample data (45,324 rows, ~2 seconds)
 mysql -u root -p laptop_management < database/sample_data.sql
 
 # 4. create the secondary indexes

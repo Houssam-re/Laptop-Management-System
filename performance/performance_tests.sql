@@ -182,7 +182,7 @@ GROUP BY c.customer_id;
 --   DROP INDEX idx_sales_product_date      ON sales;
 --   DROP INDEX idx_sales_covering          ON sales;
 --   DROP INDEX idx_payments_date           ON payments;
---   DROP INDEX idx_payments_status         ON payments;
+--   DROP INDEX idx_payments_status_date    ON payments;
 --   DROP INDEX idx_shipments_status        ON shipments;
 --   ANALYZE TABLE products, inventory, purchases, sales, customers, payments, shipments;
 --

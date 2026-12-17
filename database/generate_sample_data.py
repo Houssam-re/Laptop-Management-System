@@ -318,7 +318,11 @@ for _p in products:
     if _p["condition"] != "New":
         _w = 0.55
     weights.append(_w)
-weighted_products = [p for p, _w in zip(products, weights) for _ in range(int(_w * 10))]
+# the two products with the highest ids are recent arrivals that have not been
+# sold yet, which makes the "products never sold" query return rows
+never_sold = {p["id"] for p in products[-2:]}
+weighted_products = [p for p, _w in zip(products, weights) if p["id"] not in never_sold
+                     for _ in range(int(_w * 10))]
 
 # month weights: growth trend + seasonality (Sep new semester, Nov Singles' Day, Dec)
 months = []
@@ -333,6 +337,21 @@ month_weights = []
 for i, (yy, mm) in enumerate(months):
     month_weights.append(season[mm] * (1 + 0.025 * i))
 
+# customers can only place an order after their registration date
+_cust_sorted = sorted(customers, key=lambda c: c["created"])
+_cust_dates = [c["created"] for c in _cust_sorted]
+import bisect
+
+
+LAST_ORDER_DATE = date(2026, 10, 31)   # customers registered later have not ordered yet
+
+
+def pick_customer(on_date: date) -> int:
+    eligible = bisect.bisect_right(_cust_dates, min(on_date, LAST_ORDER_DATE))
+    eligible = max(eligible, 1)
+    return _cust_sorted[random.randrange(eligible)]["id"]
+
+
 sales = []
 sale_id = 0
 for _ in range(N_SALES):
@@ -345,7 +364,7 @@ for _ in range(N_SALES):
     price = max(round(price, 2), round(p["purchase"] * 1.02, 2))
     sale_id += 1
     sales.append({
-        "id": sale_id, "customer": random.randint(1, N_CUSTOMERS), "product": p["id"],
+        "id": sale_id, "customer": pick_customer(sdate), "product": p["id"],
         "qty": qty, "price": price, "date": sdate,
     })
 
@@ -358,7 +377,7 @@ for _ in range(int(N_SALES * 0.055)):
     price = max(round(p["selling"] * random.uniform(0.90, 1.0), 2), round(p["purchase"] * 1.02, 2))
     sale_id += 1
     sales.append({
-        "id": sale_id, "customer": random.randint(1, N_CUSTOMERS), "product": p["id"],
+        "id": sale_id, "customer": pick_customer(sdate), "product": p["id"],
         "qty": qty, "price": price, "date": sdate,
     })
 
